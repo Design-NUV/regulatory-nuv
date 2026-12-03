@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon" filter="url(#filter0_di_0_7)">
+<rect x="10" y="4" width="48" height="48" rx="14" fill="url(#paint0_linear_0_7)"/>
+<rect x="10.5" y="4.5" width="47" height="47" rx="13.5" stroke="white" stroke-opacity="0.9"/>
+<circle id="FX &#194;&#183; icon blob" cx="40.7422" cy="33.86" r="8.5" fill="#8FC5C4" fill-opacity="0.75"/>
+<g id="Icon_2">
+<path id="Vector" d="M26.6667 21.5833H41.3333V31.6667H30.3333L26.6667 35.3333V21.5833Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#145256"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_di_0_7" x="0" y="0" width="68" height="68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="4" operator="erode" in="SourceAlpha" result="effect1_dropShadow_0_7"/>
+<feOffset dy="6"/>
+<feGaussianBlur stdDeviation="7"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.101961 0 0 0 0 0.392157 0 0 0 0 0.407843 0 0 0 0.14 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_7"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_7" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_7"/>
+</filter>
+<linearGradient id="paint0_linear_0_7" x1="16.8571" y1="10.8571" x2="51.1429" y2="45.1429" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3F9F8"/>
+<stop offset="1" stop-color="#D6E9E7"/>
+</linearGradient>
+</defs>
+</svg>

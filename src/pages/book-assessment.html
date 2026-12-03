@@ -1,0 +1,130 @@
+<!--meta {"title": "Book an Assessment — NUVIOR Regulatory", "description": "Tell us about your product. Share a few details and a member of our regulatory team follows up to schedule your assessment.", "nav": "", "css": "pages/book-assessment.css"} -->
+
+<nav class="container crumbs ba-crumbs" aria-label="Breadcrumb">
+  <a href="index.html">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="#">Contact</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Book an Assessment</span>
+</nav>
+
+<!-- S01 · Tell us about your product. -->
+<section class="panel-wrap ba-main" aria-labelledby="ba-title">
+  <div class="glow glow--teal glow--tr"></div>
+  <div class="ba-grid">
+    <div class="panel panel--dark on-dark ba-aside">
+      <div class="glow glow--mint" style="top:-280px; right:-320px; width:560px; height:560px"></div>
+      <div class="ba-aside__intro">
+        <span class="eyebrow">Book an assessment</span>
+        <h1 class="display ba-title" id="ba-title">Tell us about <span class="accent">your product.</span></h1>
+        <p class="lead ba-lead">Share a few details and a member of our regulatory team follows up to schedule your assessment.</p>
+      </div>
+
+      <div class="ba-aside__next">
+        <p class="mono" id="ba-next-title">What happens next</p>
+        <ol class="ba-next" aria-labelledby="ba-next-title">
+          <li>We review your details and documents</li>
+          <li>We contact you to schedule a call</li>
+          <li>On the call, we share a first view of classification, pathway and next steps</li>
+        </ol>
+      </div>
+
+      <div class="card ba-talk reveal">
+        <h2 class="h4">Prefer to talk?</h2>
+        <p class="small">Distribution &amp; regulatory inquiries</p>
+        <a class="ba-talk__phone" href="tel:+14162241818,1001">416-224-1818 Ext. 1001</a>
+        <a class="ba-talk__email" href="mailto:legal@nuvior.com">legal@nuvior.com</a>
+        <p class="small">Toronto, Ontario (Head Office)</p>
+        <a class="btn btn--sm btn--block ba-talk__btn" href="#">Prefer to pick a time? Book a call directly →</a>
+      </div>
+    </div>
+
+    <form class="form ba-form" action="thank-you.html" method="post" data-validate aria-label="Book an assessment" enctype="multipart/form-data">
+      <h2 class="ba-sect"><span class="ba-sect__num">01</span>Contact</h2>
+      <div class="field"><label for="ba-first">First name *</label><input class="input" id="ba-first" name="first_name" autocomplete="given-name" required><span class="field__error">Please enter your first name.</span></div>
+      <div class="field"><label for="ba-last">Last name *</label><input class="input" id="ba-last" name="last_name" autocomplete="family-name" required><span class="field__error">Please enter your last name.</span></div>
+      <div class="field"><label for="ba-email">Business email *</label><input class="input" id="ba-email" name="email" type="email" autocomplete="email" required><span class="field__error">Please enter a valid email address.</span></div>
+      <div class="field"><label for="ba-phone">Phone</label><input class="input" id="ba-phone" name="phone" type="tel" autocomplete="tel"></div>
+
+      <h2 class="ba-sect"><span class="ba-sect__num">02</span>Company</h2>
+      <div class="field"><label for="ba-company">Company *</label><input class="input" id="ba-company" name="company" autocomplete="organization" required><span class="field__error">Please enter your company.</span></div>
+      <div class="field"><label for="ba-website">Company website</label><input class="input" id="ba-website" name="website" inputmode="url" autocomplete="url"></div>
+      <div class="field"><label for="ba-country">Country *</label>
+        <select class="select" id="ba-country" name="country" autocomplete="country-name" required>
+          <option value="">Select…</option>
+          <option>Canada</option>
+          <option>United States</option>
+          <option>Mexico</option>
+          <option>United Kingdom</option>
+          <option>European Union / EEA</option>
+          <option>Switzerland</option>
+          <option>South Korea</option>
+          <option>Japan</option>
+          <option>China</option>
+          <option>Australia</option>
+          <option>Other</option>
+        </select><span class="field__error">Please choose your country.</span></div>
+      <div class="field"><label for="ba-job">Job title</label><input class="input" id="ba-job" name="job_title" autocomplete="organization-title"></div>
+
+      <h2 class="ba-sect"><span class="ba-sect__num">03</span>Product</h2>
+      <div class="field"><label for="ba-type">Product type *</label>
+        <select class="select" id="ba-type" name="product_type" required>
+          <option value="">Select…</option><option>Medical device</option><option>Cosmetic</option><option>Not sure yet</option>
+        </select><span class="field__error">Please choose a product type.</span></div>
+      <div class="field"><label for="ba-class">Device class / category</label>
+        <select class="select" id="ba-class" name="device_class">
+          <option value="">Select…</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Cosmetic</option><option>Not sure</option>
+        </select></div>
+      <div class="field"><label for="ba-status">Current regulatory status *</label>
+        <select class="select" id="ba-status" name="regulatory_status" required>
+          <option value="">Select…</option><option>Not yet licensed anywhere</option><option>FDA-cleared or CE-marked</option><option>Application in progress with Health Canada</option><option>Already licensed or notified in Canada</option>
+        </select><span class="field__error">Please choose your current status.</span></div>
+      <div class="field"><label for="ba-target">Target market entry</label>
+        <select class="select" id="ba-target" name="target_entry">
+          <option value="">Select…</option><option>Within 6 months</option><option>6–12 months</option><option>12+ months</option><option>Not decided</option>
+        </select></div>
+      <div class="field"><label for="ba-markets">Markets of interest</label>
+        <select class="select" id="ba-markets" name="markets">
+          <option value="">Select…</option><option>Canada</option><option>United States</option><option>Canada and United States</option><option>Not sure yet</option>
+        </select></div>
+      <div class="field"><label for="ba-service">Service interested in</label>
+        <select class="select" id="ba-service" name="service">
+          <option value="">Select…</option>
+          <option>Regulatory strategy / Canada Market Entry Roadmap</option>
+          <option>Medical Device Licence (MDL)</option>
+          <option>MDEL &amp; importer</option>
+          <option>Quality systems (ISO 13485 / MDSAP)</option>
+          <option>Readiness review</option>
+          <option>Labeling &amp; claims</option>
+          <option>Cosmetic Notification (CNF)</option>
+          <option>Post-market compliance</option>
+          <option>Distribution &amp; training</option>
+          <option>Not sure yet</option>
+        </select></div>
+
+      <div class="field field--full"><label for="ba-about">Tell us about your product and goals</label><textarea class="textarea ba-textarea" id="ba-about" name="message"></textarea></div>
+
+      <div class="field field--full"><label for="ba-docs">Supporting documents <span class="ba-optional">(optional)</span></label>
+        <div class="ba-upload">
+          <label class="ba-upload__label" for="ba-docs"><img src="assets/64ba2.svg" alt="" width="22" height="22"> Upload files</label>
+          <input class="ba-upload__input" id="ba-docs" name="documents" type="file" multiple>
+        </div>
+      </div>
+
+      <div class="field field--full ba-consent">
+        <label class="consent"><input type="checkbox" name="contact_consent" required> I agree to be contacted about my inquiry. *</label>
+        <span class="field__error">Please confirm we may contact you about your inquiry.</span>
+      </div>
+      <label class="consent ba-consent-opt"><input type="checkbox" name="updates"> Send me Regulatory Intelligence updates (optional).</label>
+
+      <div class="form__actions ba-actions">
+        <button class="btn btn--dark btn--block ba-submit" type="submit">Book an Assessment <img src="assets/265f0.svg" alt="" width="14" height="14"></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="container page-meta">
+  <span>Last reviewed: September 2026 · Next review: [date]</span>
+  <span>General information, not legal or regulatory advice.</span>
+</div>

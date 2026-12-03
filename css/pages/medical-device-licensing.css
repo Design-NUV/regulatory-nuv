@@ -1,0 +1,91 @@
+/* Medical Device Licensing — page-specific blocks (built on css/site.css) */
+
+/* S01 · hero */
+.mdl-hero .panel { padding-top: 48px; padding-bottom: 88px; }
+.mdl-hero .crumbs [aria-current="page"] { color: #fff; }
+.mdl-hero__grid { margin-top: 48px; }
+.mdl-hero__copy { gap: 28px; }
+.mdl-hero__title { font-size: clamp(44px, 5vw, 72px); }
+
+.mdl-hero-visual { min-height: 540px; align-items: stretch; justify-content: stretch; }
+.mdl-ladder {
+  width: 100%; padding: 32px;
+  display: flex; flex-direction: column; gap: 20px;
+  border-radius: var(--r-card);
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 12px 16px rgba(15,20,23,0.07), 0 1px 1px rgba(15,20,23,0.04);
+}
+.mdl-ladder__top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.on-dark .mdl-ladder__risk { color: var(--mint); }
+.mdl-ladder__rungs { display: flex; align-items: flex-end; gap: 12px; height: 436px; }
+.mdl-rung {
+  flex: 1 1 0; min-width: 0; padding: 20px; border-radius: var(--r-media);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  color: #fff;
+}
+.mdl-rung__num { font-size: 40px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.mdl-rung__label { font-family: var(--mono); font-size: 11px; line-height: 1.4; color: var(--on-dark-2); }
+.mdl-rung--1 { height: 34%; background: rgba(255,255,255,0.08); }
+.mdl-rung--2 { height: 56%; background: #2a2926; }
+.mdl-rung--2 .mdl-rung__label { color: #e6e2da; }
+.mdl-rung--3 { height: 78%; background: var(--teal); }
+.mdl-rung--3 .mdl-rung__label { color: #fff; }
+.mdl-rung--4 { height: 100%; background: var(--mint); color: var(--ink); }
+.mdl-rung--4 .mdl-rung__label { color: var(--ink); }
+
+/* S02 · class cards + note */
+.mdl-class { gap: 14px; }
+.mdl-class .h4 { padding-top: 24px; }
+.mdl-note {
+  margin-top: 16px; display: flex; align-items: center; gap: 16px;
+  padding: 20px 24px; border-radius: var(--r-media); background: var(--teal-tint);
+}
+.mdl-note p { font-size: 16px; line-height: 1.6; color: var(--ink); }
+.mdl-note a { font-weight: 600; color: var(--teal-deep); }
+.mdl-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* S03 · what's included */
+.mdl-included { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; align-items: stretch; }
+.mdl-included__copy { display: grid; gap: 24px; justify-items: start; align-content: start; }
+.mdl-included__cards { display: flex; flex-direction: column; gap: 16px; }
+.mdl-side-card { padding: 36px; }
+.mdl-side-card--dark { flex: 1; }
+.mdl-side-card__title { padding-top: 12px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.mdl-plain-icon { display: block; width: 48px; height: 48.7px; flex: none; }
+.mdl-media { position: relative; width: 100%; margin: 8px 0 0; padding: 0 12px 12px 0; }
+.mdl-media__backdrop { position: absolute; inset: 12px 0 0 12px; border-radius: var(--r-media); background: var(--teal-tint-2); }
+.mdl-media .media { height: 200px; }
+.mdl-media__caption { top: 16px; left: 16px; bottom: auto; }
+
+/* S07 · related */
+.mdl-related { margin-top: 24px; }
+.mdl-rel__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.mdl-rel__top .round-icon { width: 44px; height: 44px; border-radius: 22px; }
+
+/* S08 · CTA */
+.mdl-cta { padding-block: 80px; }
+
+/* Responsive */
+@media (max-width: 1280px) {
+  .mdl-rung { padding: 16px 10px; }
+  .mdl-rung__label { overflow-wrap: anywhere; }
+}
+@media (max-width: 1000px) {
+  .mdl-hero-visual { min-height: 0; }
+  .mdl-ladder__rungs { height: 360px; }
+  .mdl-included { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 600px) {
+  .mdl-hero .panel { padding-top: 32px; padding-bottom: 56px; }
+  .mdl-hero__grid { margin-top: 32px; }
+  .mdl-ladder { padding: 20px; gap: 16px; }
+  .mdl-ladder__rungs { gap: 8px; height: 280px; }
+  .mdl-rung { padding: 12px 8px; border-radius: 14px; }
+  .mdl-rung__label { overflow-wrap: anywhere; }
+  .mdl-rung__num { font-size: 28px; }
+  .mdl-rung__label { font-size: 10px; }
+  .mdl-note { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .mdl-side-card { padding: 28px; }
+  .mdl-side-card__title { font-size: 22px; }
+  .mdl-cta { padding-block: 56px; }
+}
