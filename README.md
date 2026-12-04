@@ -1,62 +1,49 @@
-# regulatory-nuv — NUVIOR Regulatory website (HTML)
+# NUVIOR Regulatory — website (redesign, internal draft)
 
-Static, responsive HTML build of the final UI frames in the Figma file **Regulatory** (page *NUVIOR Regulatory — Master*).
+Static, responsive site: 21 pages, no build step. Open `index.html` directly or serve the folder from any web server.
+All copy is taken word-for-word from the approved Figma frames (Frame 1 and Frame 2).
 
-Repository: https://github.com/Design-NUV/regulatory-nuv (private)
+## Stack
+- Semantic HTML + one design-system stylesheet (`assets/css/main.css`)
+- Small raw-WebGL particle layer for the home-page hero (`assets/js/flow.js`, no library)
+- GSAP 3 + ScrollTrigger + SplitText (free licence) and Lenis smooth scroll (MIT), self-hosted in `assets/js/vendor/`
+- Geist / Geist Mono variable fonts (SIL OFL), embedded in the stylesheet
+- Responsive: desktop, tablet and mobile (full-screen mobile menu)
 
-## Pages
+## 3D hero (home page)
+- "Canada pathway" card is real HTML text with CSS 3D depth: layers sit at different depths, the card tilts with the mouse, a light sheen follows the angle, and it leans back as you scroll
+- Readiness ring fills, the timeline draws to the current step and a light pulse travels along it; rows lift on hover
+- Behind it, `assets/js/flow.js` (~6 KB, raw WebGL) draws particle streams that converge on the card and exit toward the top-right; it pauses when off-screen and is masked away from the headline
+- Phones and tablets get a gentler tilt; "reduce motion" shows a static card with no animation; without WebGL the hero simply has no particles
+- The "Illustrative example — not a client file" note stays visible at every screen size
 
-| File | Figma frame | Planned route |
-|---|---|---|
-| `index.html` | 01 · Home | `/` |
-| `regulatory-strategy.html` | 02 · Regulatory Strategy & Roadmap | `/services/regulatory-strategy` |
-| `medical-device-licensing.html` | 03 · Medical Device Licensing | `/services/medical-device-licensing` |
-| `mdel-importer.html` | 04 · MDEL & Importer | `/services/mdel-importer` |
-| `readiness-reviews.html` | 05 · Readiness Reviews | `/services/readiness-reviews` |
-| `cosmetics.html` | 06 · Cosmetics | `/products/cosmetics` |
-| `insight-mdel-phase-2.html` | 07 · Insight · MDEL Phase 2 | `/insights/mdel-phase-2` |
-| `book-assessment.html` | 08 · Book an Assessment | `/contact/assessment` |
-| `thank-you.html` | 09 · Thank-you | `/contact/thank-you` |
-| `training.html` | 10 · Training | `/training` |
+## Adaptive behaviour (`assets/js/smart.js`)
+The site reads how the visitor moves and responds. Everything is progressive enhancement; no content depends on it.
+- **Scroll speed:** content leans with fast scrolling and settles when you stop; entrance animations finish about 3.5× faster so fast scrollers never wait; the progress bar glows; a section pill appears ("03 / 11 · section name") and opens a jump list. Press `g` to open the jump list from the keyboard.
+- **Pointer speed:** home-page particles part around the cursor, and a quick sweep leaves a brighter wake; the hero card springs and overshoots slightly on a flick; the cursor stretches along its path and presses on click; three clicks on something that isn't clickable show a small ripple.
+- **Pauses:** after 6 s without input at the top of the home page, the pathway card walks through its own steps until you move again.
+- **Intent:** internal pages are prefetched when you hover (65 ms), touch or tab to a link, so navigation feels instant.
+- **Reading:** on articles and policies, a "minutes left" counter follows your position; steady reading-pace scrolling dims the surrounding chrome and the paragraphs away from your eye line; returning readers get "Continue reading" (position saved in localStorage on that device only, page progress only).
+- **Forms:** each required field confirms with a check once it's valid; errors show as soon as you leave a field; repeated submit attempts move you to the first missing field, give it a nudge and announce how many fields are left (screen-reader live region).
+- **Device & input:** keyboard users get stronger focus rings and no custom cursor; touch users get press feedback; on a struggling device (measured frame rate) or with Data Saver on, the heavy visuals are lightened automatically. Add `?full` to the URL to disable automatic lightening for testing.
+- **Reduce motion:** the jump list, reading counter, resume prompt, prefetching and form help stay; leaning, stretching and particle reactions are off.
 
-Not built on purpose: wireframes, the test frames (Frame 1, Frame 2), the Archive, the Aptos deck and the Decision Sheet. Menu items for pages that don't exist yet (Quality Systems, Post-Market, Medical Devices, Timelines & Fees, Glossary) are shown as "coming soon".
+## Motion & interaction
+- Brand intro on first visit; cross-page View Transitions (Chrome / Edge / Safari 18+)
+- Lenis inertial smooth scroll; header hides on scroll down and switches to a dark glass style over dark sections
+- Mega-menus with descriptions; scroll progress bar; back-to-top ring that fills with progress
+- Headlines reveal line by line (masked SplitText); eyebrow labels "decode" in
+- Staggered card / list reveals; image clip-path reveals with parallax; hero mock-up rows, readiness meter and device-class bars animate in
+- Animated mesh-gradient backgrounds with film grain; cursor spotlight on dark sections
+- Custom cursor (grows on links, shows "View"/"Open" on cards); magnetic buttons; 3D tilt + spotlight cards
+- Step timelines draw their progress line on scroll; framework marquee speeds up with scroll velocity
+- Accordion FAQs, scroll-spy "On this page", clickable booking calendar, inline form validation
+- Respects "reduce motion": all motion is switched off and content shows immediately
 
-## Structure
-
-```
-css/site.css          shared design system (Palette F tokens, type, panels, cards, forms, header, footer…)
-css/pages/*.css       page-only styles
-js/site.js            header (hides while reading down), menus, reveal, calm motion, form validation
-js/vendor/            GSAP 3.15 + ScrollTrigger + SplitText (headline lines, photo and step reveals)
-src/partials/         header.html, footer.html (shared on every page)
-src/pages/*.html      page bodies — edit these, not the root .html files
-assets/               images and icons exported from Figma (photos as .jpg)
-build.py              assembles src/ into the root .html files
-```
-
-## Editing and building
-
-1. Edit a page body in `src/pages/<name>.html` (or the header/footer in `src/partials/`).
-2. Run `python3 build.py` from this folder. It rewrites the root `.html` files.
-3. Preview with any static server, for example `python3 -m http.server 8790`, then open http://localhost:8790/.
-
-Each page body starts with a meta line, for example:
-
-```html
-<!--meta {"title": "…", "description": "…", "nav": "services", "css": "pages/home.css"} -->
-```
-
-`nav` highlights the matching main-menu item (`services`, `products`, `resources`, `training` or empty).
-
-## Motion
-
-Calm on purpose: headlines rise line by line, photos open from a soft inset, process lines draw in, the home banner card settles in with its readiness bar, and the header slides away while reading down. Every effect plays once; nothing tilts, leans or stretches with the scroll. Visitors with *reduce motion* switched on get a still page.
-
-## Before publishing
-
-- **Editorial flags:** yellow pills (`VERIFY`, `CONFIRM`, `SOURCE NEEDED`, `UPDATE COUNT`) mark facts that still need confirmation — e.g. the MDEL licence number, product-category count, practitioner count and Health Canada service standards. Resolve each one before going live.
-- **Publish gate:** every name, face, credential and affiliation on these pages needs written approval from Raymond Valadkhani before the site goes live.
-- **Compliance:** keep the qualified language (no "will", "guaranteed", "permanent", "cures"). Don't pair a prescription-drug name with a consumer benefit claim. Any before/after image must carry "Individual results may vary".
-- **Forms** validate in the browser and then go to `thank-you.html`. They are not yet connected to HubSpot or legal@nuvior.com.
-- **French (FR)** is planned for phase 2; the FR toggle is a placeholder.
-- A future WordPress version can reuse `css/site.css` and the partials as its theme base.
+## Still to do before launch
+- Forms are front end only (submit to `thank-you.html`); connect to the real handler and supply select-option lists
+- Unlinked: footer "Guides" and "Case Studies"; Health Canada source citations (official URLs to be verified and added)
+- Every page has `noindex`; remove only after approval
+- Training images are non-identifiable stand-ins pending approved imagery
+- Privacy / Terms / Accessibility text is a draft for legal review
+- Publication gate: written approval from Raymond Valadkhani for all names, faces, credentials and affiliations
