@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
 HEADER = (SRC / "partials" / "header.html").read_text(encoding="utf-8")
 FOOTER = (SRC / "partials" / "footer.html").read_text(encoding="utf-8")
+HERO_RE = re.compile(r'\s*(<!--.*?-->\s*)*<section[^>]*>\s*<div class="panel panel--dark', re.S)
 META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 
 HEAD = """<!doctype html>
@@ -63,7 +64,11 @@ def build() -> list:
         page_css = ""
         for css in ([meta["css"]] if isinstance(meta.get("css"), str) else meta.get("css", [])):
             page_css += f'\n<link rel="stylesheet" href="css/{css}">'
-        body_attr = f' class="{meta["bodyClass"]}"' if meta.get("bodyClass") else ""
+        classes = [meta["bodyClass"]] if meta.get("bodyClass") else []
+        # Pages that open with a dark banner: the banner runs up behind the menu
+        if HERO_RE.match(body):
+            classes.append("has-hero")
+        body_attr = f' class="{" ".join(classes)}"' if classes else ""
         doc = HEAD.format(
             title=html.escape(meta["title"]),
             description=html.escape(meta.get("description", "")),
