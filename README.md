@@ -26,7 +26,8 @@ Not built on purpose: wireframes, the test frames (Frame 1, Frame 2), the Archiv
 ```
 css/site.css          shared design system (Palette F tokens, type, panels, cards, forms, header, footer…)
 css/pages/*.css       page-only styles
-js/site.js            header, dropdown + mobile menu, scroll reveal, form validation
+js/site.js            header (hides while reading down), menus, reveal, calm motion, form validation
+js/vendor/            GSAP 3.15 + ScrollTrigger + SplitText (headline lines, photo and step reveals)
 src/partials/         header.html, footer.html (shared on every page)
 src/pages/*.html      page bodies — edit these, not the root .html files
 assets/               images and icons exported from Figma (photos as .jpg)
@@ -46,6 +47,10 @@ Each page body starts with a meta line, for example:
 ```
 
 `nav` highlights the matching main-menu item (`services`, `products`, `resources`, `training` or empty).
+
+## Motion
+
+Calm on purpose: headlines rise line by line, photos open from a soft inset, process lines draw in, the home banner card settles in with its readiness bar, and the header slides away while reading down. Every effect plays once; nothing tilts, leans or stretches with the scroll. Visitors with *reduce motion* switched on get a still page.
 
 ## Before publishing
 

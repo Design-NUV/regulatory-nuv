@@ -120,6 +120,14 @@
 .team-media__backdrop { position: absolute; inset: 14px 0 0 14px; border-radius: var(--r-media); background: var(--teal-tint-2); opacity: 0.22; }
 .team-media .media { height: 180px; }
 
+/* S01 · banner card depth (motion in js/site.js) */
+.home-hero-visual { perspective: 1600px; perspective-origin: 40% 40%; }
+.home-tracker { transform: rotateX(4deg) rotateY(-9deg); transform-style: preserve-3d; }
+@media (max-width: 1000px) { .home-tracker { transform: rotateX(3deg) rotateY(-4deg); } }
+@media (max-width: 600px) { .home-tracker { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .home-tracker { transform: none; } }
+
 /* Responsive */
 @media (max-width: 1100px) {
   .logo-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
