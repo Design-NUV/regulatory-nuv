@@ -20,7 +20,7 @@
 
 /* S01b · review cards */
 .rr-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.rr-review { padding: 40px; gap: 16px; scroll-margin-top: 110px; }
+.rr-review { padding: 40px; gap: 16px; scroll-margin-top: 90px; }
 .rr-review__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .rr-review__title { padding-top: 12px; font-size: clamp(24px, 2.2vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
 .rr-review__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 8px; }

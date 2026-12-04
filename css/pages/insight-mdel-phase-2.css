@@ -51,7 +51,7 @@
 .ins-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 72px; align-items: start; }
 .ins-side { display: grid; gap: 28px; }
 @media (min-width: 1101px) and (min-height: 720px) {
-  .ins-side { position: sticky; top: 120px; }
+  .ins-side { position: sticky; top: 96px; }
 }
 .ins-toc { display: grid; gap: 12px; }
 .ins-toc__label { padding-left: 14px; font-size: 12px; }
@@ -81,7 +81,7 @@
 
 /* Article typography */
 .ins-article { max-width: 70ch; font-size: 18px; display: grid; gap: 56px; }
-.ins-block { display: grid; gap: 18px; scroll-margin-top: 120px; }
+.ins-block { display: grid; gap: 18px; scroll-margin-top: 96px; }
 .ins-block h2 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); text-wrap: balance; }
 .ins-block > p { font-size: 18px; line-height: 1.75; color: #2f2d2a; text-wrap: pretty; }
 .ins-block > p + p { margin-top: 2px; }
