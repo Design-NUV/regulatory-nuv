@@ -757,3 +757,103 @@ html:not(.js) .loader,.loader.is-done{display:none}
   .brand-sub{display:inline-flex;font-size:14px;padding-left:9px;height:15px}
   .loader-mark .brand-logo{height:34px}
 }
+
+/* ===================== Dec 8 revisions ===================== */
+/* darker, sharper near-black: less grey haze on dark panels */
+:root{--ink-2:#111110}
+.grain{opacity:.035}
+.mesh i:nth-child(2){background:radial-gradient(circle,rgba(143,197,196,.22) 0%,rgba(143,197,196,0) 70%)}
+.mesh i{opacity:.6}
+
+/* labels: Geist instead of the monospace face */
+:root{--mono:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif}
+.eyebrow{font-weight:600;font-size:11.5px;letter-spacing:.1em}
+.mono,.mono-note{letter-spacing:.01em;font-weight:500}
+.step-num,.card-num,.nl-num,.rung-l,.cy-n,.tk-n{font-variant-numeric:tabular-nums}
+
+/* header: glass moved to a layer so the menus can blur the page behind them */
+.header-inner{position:relative;isolation:isolate;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.header-inner::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(244,245,243,.72);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);transition:background-color .4s}
+.site-header.on-dark .header-inner::before{background:rgba(17,17,16,.55)}
+
+/* menus: one clean glass panel; the fade runs on the panel itself so the blur is there from the first frame */
+.mega{opacity:1!important}
+.mega-list{opacity:0;transition:opacity .28s var(--ease);background:rgba(250,250,248,.8);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(21,21,20,.08),0 24px 60px -24px rgba(15,20,23,.35)}
+.nav-item.is-open .mega-list{opacity:1}
+.mega-list a{background:transparent;box-shadow:none;transition:background-color .2s}
+.mega-list a:hover,.mega-list a:focus-visible{background:rgba(21,21,20,.05);box-shadow:none}
+.site-header.on-dark .mega-list{background:rgba(20,20,19,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.09),0 24px 60px -24px rgba(0,0,0,.7)}
+.site-header.on-dark .mega-list a:hover,.site-header.on-dark .mega-list a:focus-visible{background:rgba(255,255,255,.07);box-shadow:none}
+.site-header.on-dark .mega-list strong{color:#fff}
+.site-header.on-dark .mega-list strong::after{color:var(--teal)}
+.site-header.on-dark .mega-list span{color:#a9a49b}
+
+/* two cards that sat in half the width now use the full width */
+.features-grid:has(> .features-grid){display:block}
+
+/* card titles line up at the top */
+.card--card .card-top{margin-bottom:0;padding-bottom:20px}
+.card--card > .tlink:last-child{margin-top:auto;padding-top:14px}
+
+/* hero fits in one screen */
+.hero-shell{min-height:calc(100svh - 24px);padding:clamp(100px,12vh,136px) 0 clamp(36px,5vh,64px)}
+.hero .display{font-size:clamp(40px,min(6.4vw,9.6vh),96px)}
+.hero .crumbs{margin-bottom:16px}
+.hero .eyebrow{margin-bottom:16px}
+.hero .lead{margin-top:18px}
+.hero .actions{margin-top:26px}
+.hero-visual{padding:12px 0}
+
+/* infographics (replace the rising bars) */
+.panel--info{padding:clamp(20px,2.2vw,30px)}
+.cycle{position:relative;width:min(100%,430px,56vh);aspect-ratio:1;margin:0 auto}
+.cy-ring{position:absolute;left:12%;top:12%;width:76%;height:76%;overflow:visible;transform:rotate(-90deg)}
+.cy-track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1.2}
+.cy-arc{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.cy-dot{fill:var(--teal)}
+.cy-core{position:absolute;inset:31%;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center;background:radial-gradient(circle at 32% 26%,rgba(143,197,196,.2),rgba(26,100,104,.1) 62%,rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(143,197,196,.22)}
+.cy-k{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.cy-core b{font-size:clamp(38px,4.2vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.cy-core span:last-child{font-size:12.5px;color:#b8b3aa;max-width:12ch;line-height:1.3}
+.cy-node{position:absolute;display:flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;border-radius:999px;background:rgba(17,17,16,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 16px 30px -14px rgba(0,0,0,.6);white-space:nowrap;color:#fff;transition:background-color .5s,color .5s,box-shadow .5s}
+.cy-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:rgba(143,197,196,.14);color:var(--teal);transition:background-color .5s,color .5s}
+.cy-l{font-size:14px;font-weight:500}
+.cy-node--1{left:50%;top:20.4%;translate:-50% -50%}
+.cy-node--2{left:79.6%;top:50%;translate:-50% -50%}
+.cy-node--3{left:50%;top:79.6%;translate:-50% -50%}
+.cy-node--4{left:20.4%;top:50%;translate:-50% -50%}
+.cy-node.is-on{background:var(--teal);color:var(--ink);box-shadow:0 16px 34px -12px rgba(143,197,196,.55)}
+.cy-node.is-on .cy-n{background:var(--ink);color:var(--teal)}
+.track{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.track li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(64px,30%);align-items:center;gap:14px;padding:clamp(12px,1.6vh,16px) 16px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tk-n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:600;font-size:15px;background:rgba(143,197,196,.12);color:var(--teal)}
+.track li:last-child .tk-n{background:var(--teal);color:var(--ink)}
+.tk-t b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.tk-t small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#b8b3aa}
+.tk-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.tk-bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#1a6468,var(--teal));transform-origin:0 50%}
+.tk-legend{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:12px;color:#b8b3aa}
+.tk-grad{flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,rgba(143,197,196,.18),var(--teal))}
+@media (max-width:640px){
+  .cy-l{font-size:12.5px}
+  .cy-node{padding:5px 10px 5px 5px;gap:7px}
+  .cy-n{width:24px;height:24px;font-size:11px}
+  .track li{grid-template-columns:38px minmax(0,1fr) 56px;gap:10px;padding:12px}
+  .tk-n{width:38px;height:38px;border-radius:12px;font-size:14px}
+  .tk-t b{font-size:15px}
+}
+.hero--path .display{font-size:clamp(40px,min(5.4vw,8vh),84px)}
+.hero--path .hero-strip{margin-top:clamp(20px,3.5vh,44px);padding-top:clamp(16px,2.4vh,28px)}
+.cy-node{background:rgba(17,17,16,.86)}
+/* a view-transition name makes the header a backdrop root and stops the menu glass from blurring the page */
+.site-header{view-transition-name:none}
+@media (max-width:980px){.scroll-cue{display:none}}
+
+/* ---------- header dock: open at the top, docks to a centred glass bar on the first scroll ---------- */
+.header-inner{transition:max-width .9s var(--ease),box-shadow .6s var(--ease)}
+.header-inner::before{transition:opacity .6s var(--ease),background-color .4s}
+.site-header:not(.is-docked) .header-inner{box-shadow:none}
+.site-header:not(.is-docked) .header-inner::before{opacity:0}
+.nav-link{white-space:nowrap}
+@media (min-width:981px){.site-header.is-docked .header-inner{max-width:1080px}}
+@media (prefers-reduced-motion:reduce){.header-inner,.header-inner::before{transition:none}}

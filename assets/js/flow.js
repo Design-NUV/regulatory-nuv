@@ -1,4 +1,4 @@
-/* NUVIOR — hero "pathway" flow field.
+/* NUVIOR: hero "pathway" flow field.
    Raw WebGL particle ribbons that sweep in from the edges and converge on the
    pathway card, then one stream exits toward the top-right ("to clinic shelves").
    Decorative only: aria-hidden canvas, pauses off-screen, static frame for reduced motion. */
@@ -202,7 +202,7 @@
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); }).observe(hero);
   }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); kick(); }, 120); });
-  // card position settles after fonts / intro — re-anchor a few times
+  // card position settles after fonts / intro, re-anchor a few times
   [400, 1200, 2600].forEach(function (ms) { setTimeout(function () { setCurves(); kick(); }, ms); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { resize(); kick(); });
   kick();

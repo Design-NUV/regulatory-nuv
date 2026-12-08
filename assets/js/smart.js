@@ -1,4 +1,4 @@
-/* NUVIOR Regulatory — adaptive layer.
+/* NUVIOR Regulatory: adaptive layer.
    Reads how the visitor moves (scroll speed, pointer speed, pauses, input type, reading pace,
    device performance) and lets the site respond. Everything here is progressive enhancement:
    no content depends on it, and "reduce motion" keeps the helpful parts without the movement. */
@@ -130,7 +130,7 @@
       for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(); if (r.top <= mid) cur = i; }
       if (cur !== jCur) {
         jCur = cur;
-        jN.textContent = cur < 0 ? '—' : ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + secs.length).slice(-2);
+        jN.textContent = cur < 0 ? '·' : ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + secs.length).slice(-2);
         jL.textContent = cur < 0 ? 'Overview' : labels[cur];
         $$('button', jList).forEach(function (b, i) { b.classList.toggle('is-current', i === cur); });
       }
