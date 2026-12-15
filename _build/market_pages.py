@@ -77,6 +77,18 @@ FLAG_SVG = {
              '<g fill="none" stroke="#fff" stroke-width="1.3"><circle cx="12" cy="12" r="7"/><path d="M5 12h14M12 5c2 2 3 4.5 3 7s-1 5-3 7c-2-2-3-4.5-3-7s1-5 3-7z"/></g></svg>'),
 }
 
+STAR = 'M50 4l13.5 27.4 30.2 4.4-21.9 21.3 5.2 30.1L50 73.1 22.9 87.2l5.2-30.1L6.3 35.8l30.2-4.4z'
+# large faded marks for the menu cards and market heroes
+WATERMARK = {
+    'ca': f'<svg viewBox="2900 300 3800 4200" aria-hidden="true"><path fill="currentColor" d="{MAPLE}"/></svg>',
+    'us': f'<svg viewBox="0 0 100 92" aria-hidden="true"><path fill="currentColor" d="{STAR}"/></svg>',
+    'intl': ('<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="50" cy="50" r="46"/>'
+             '<ellipse cx="50" cy="50" rx="20" ry="46"/><ellipse cx="50" cy="50" rx="36" ry="46"/><path d="M4 50h92M10 28h80M10 72h80"/></g></svg>'),
+}
+
+def wm(key, cls):
+    return f'<span class="{cls}" aria-hidden="true">{WATERMARK[key]}</span>'
+
 def flag(key, cls=''):
     return f'<span class="flag flag--{key}{(" " + cls) if cls else ""}">{FLAG_SVG[key]}</span>'
 
@@ -101,7 +113,7 @@ def mega(key):
                     f'<span class="mk-t"><b>{e(t["nav"])}</b><small>{e(t["blurb"])}</small></span></a></li>')
             n += 1
         cols += f'<div class="mk-col"><p class="mk-h">{e(gname)}</p><ul>{lis}</ul></div>'
-    feature = (f'<a class="mk-feature" href="{m["hub"]}"><span class="mk-flagrow">{flag(key, "flag--lg")}<span class="mk-code">{m["code"]}</span></span>'
+    feature = (f'<a class="mk-feature" href="{m["hub"]}">{wm(key, "mk-wm")}<span class="mk-flagrow">{flag(key, "flag--lg")}<span class="mk-code">{m["code"]}</span></span>'
                f'<span class="mk-agency">{e(m["regulator"])}</span><strong>{e(title)}</strong><span class="mk-desc">{e(desc)}</span>'
                f'<span class="mk-go">{e(m["name"])} overview<i aria-hidden="true">→</i></span></a>')
     return (f'<li class="nav-item has-menu has-mega"><button class="nav-link" aria-expanded="false" aria-controls="m-{key}">{m["menu"]}{CHEV}</button>'
@@ -174,7 +186,7 @@ def cta(title, text):
 def topic_main(key, t):
     m = MARKETS[key]
     facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in t['facts'])
-    hero = (f'<section class="mp-hero" data-dark><div class="wrap">{crumbs([("index.html", "Home"), (m["hub"], m["name"]), ("", t["nav"])])}'
+    hero = (f'<section class="mp-hero" data-dark>{wm(key, "mp-wm")}<div class="wrap">{crumbs([("index.html", "Home"), (m["hub"], m["name"]), ("", t["nav"])])}'
             f'<div class="mp-hero-grid"><div class="mp-hero-copy">{badge(key)}<h1 class="mp-h1">{e(t["h1"])}</h1><p class="mp-lead">{e(t["lead"])}</p>'
             f'<div class="actions">{btn("btn-primary", "book-an-assessment.html", "Book an Assessment")}{btn("btn-ghost-dark", "#services", "How we help")}</div></div>'
             f'<dl class="mp-facts">{facts}</dl></div></div></section>')
@@ -221,7 +233,7 @@ def directory(key):
 
 def hub_main(key):
     m = MARKETS[key]
-    hero = (f'<section class="mp-hero mp-hero--hub" data-dark><div class="wrap">{crumbs([("index.html", "Home"), ("", m["name"])])}'
+    hero = (f'<section class="mp-hero mp-hero--hub" data-dark>{wm(key, "mp-wm")}<div class="wrap">{crumbs([("index.html", "Home"), ("", m["name"])])}'
             f'<div class="mp-hero-copy">{badge(key)}<h1 class="mp-h1">{e(m["hub_h1"])}</h1><p class="mp-lead">{e(m["hub_lead"])}</p></div></div></section>')
     body = f'<section class="mp-sec mp-dir-sec"><div class="wrap">{directory(key)}</div></section>'
     end = (f'<section class="mp-sec mp-end"><div class="wrap">{cta("Not sure where your product fits?", "Tell us what it is and what you plan to claim. We will help you find the route that applies.")}{NOTE}</div></section>')
@@ -243,7 +255,7 @@ HEAD, TAIL = SHELL[:SHELL.index('<main id="main">')], SHELL[SHELL.index('</main>
 
 def write_page(slug, key, title, meta, main):
     h = HEAD + f'<main id="main" class="mp" data-market="{key}">\n' + main + '\n</main>' + TAIL
-    h = re.sub(r'<title>[^<]*</title>', f'<title>{e(title)} · NUVIOR Regulatory</title>', h, 1)
+    h = re.sub(r'<title>[^<]*</title>', f'<title>{e(title)} · PerfectPass Regulatory</title>', h, 1)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{escape(meta)}">', h, 1)
     open(slug, 'w').write(h)
 
